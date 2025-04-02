@@ -7,6 +7,7 @@ from django.contrib import messages
 def login_view(request):
     if request.method == 'POST':
         form = AuthenticationForm(request, data=request.POST)
+        print(form.is_valid())
         if form.is_valid():
             user = form.get_user()
             login(request, user)
@@ -16,12 +17,11 @@ def login_view(request):
     else:
         form = AuthenticationForm()
     
-    return render(request, 'login.html', {'form': form})
+    return render(request, 'login_signup.html', {'form': form})
 
 def signup_view(request):
     if request.method == 'POST':
         form = UserCreationForm(request.POST)
-        print("fiorm = ",form.is_valid())
         if form.is_valid():
             form.save()  # Save the new user to the database
             messages.success(request, 'Your account has been created successfully! You can now log in.')
@@ -31,7 +31,7 @@ def signup_view(request):
     else:
         form = UserCreationForm()  # Create an empty form for GET request
 
-    return render(request, 'signup.html', {'form': form})
+    return render(request, 'login_signup.html', {'form': form})
 
 def logout_view(request):
     logout(request)
