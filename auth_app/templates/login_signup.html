@@ -22,7 +22,7 @@
           <div class="slider-tab"></div>
         </div>
         <div class="form-inner">
-          <form action="#" class="login" method="post">
+          <form action="{% url 'login' %}" class="login" method="post">
             {% csrf_token %}
             <div class="field">
               <input type="text" placeholder="Username" name="username" required>
@@ -37,7 +37,7 @@
             </div>
             <div class="signup-link">Not a member? <a href="">Signup now</a></div>
           </form>
-          <form action="#" class="signup" method="post">   
+          <form action="{% url 'signup' %}" class="signup" method="post">   
             {% csrf_token %}             
             <div class="field">
               <input type="text" placeholder="Username" name="username" required>
