@@ -8,5 +8,5 @@ load_dotenv('.myname')
 
 @login_required
 def index(request):
-    servername = os.getenv('servername')
+    servername = os.getenv('servername') or "Undefined"
     return render(request, "home.html", {'username': request.user.username, 'servername':servername,})
