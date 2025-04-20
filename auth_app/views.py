@@ -13,10 +13,7 @@ def login_view(request):
             return redirect('home')  # Replace 'home' with the name of your home page view
         else:
             messages.error(request, 'Invalid username or password')
-    else:
-        form = AuthenticationForm()
-    
-    return render(request, 'login_signup.html', {'form': form})
+    return render(request, 'login_signup.html')
 
 def signup_view(request):
     if request.method == 'POST':
@@ -27,10 +24,7 @@ def signup_view(request):
             return redirect('login')  # Redirect to login page after successful signup
         else:
             messages.error(request, 'There was an error with your registration. Please try again.')
-    else:
-        form = UserCreationForm()  # Create an empty form for GET request
-
-    return render(request, 'login_signup.html', {'form': form})
+    return render(request, 'login_signup.html')
 
 def logout_view(request):
     logout(request)
