@@ -11,7 +11,7 @@ servername = os.getenv('servername') or "Undefined"
 @login_required
 def index(request):
     allBlog = Blog.objects.filter(user=request.user)
-    return render(request, "home.html", {'username': request.user.username, 'servername':servername, 'allBlog': allBlog})
+    return render(request, "blog.html", {'username': request.user.username, 'servername':servername, 'allBlog': allBlog})
 
 @login_required
 def insertBlog(request):

@@ -16,7 +16,6 @@ class Blog(models.Model):
     def updateBlog(cls, blog, content):
         Blog.objects.filter(id=blog).update(content=content)
 
-
     @classmethod
     def getAllBlogs(cls):
         return Blog.objects.all()

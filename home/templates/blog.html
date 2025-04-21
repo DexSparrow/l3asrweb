@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block infosection%}{% endblock %}
+
+{% block nottaken %}
+<div id="viewBlog">
+  <ul>
+    {% for blog in allBlog%}
+    <form action="{% url 'updateblog' blog.id %}" method="POST">
+      {% csrf_token %}
+      <li class="blog-container">
+        <div>
+            <input type="text" name="blogvalue{{ blog.id }}" value="{{ blog.content }}">
+          </div>
+          <div>
+            <a href="{% url 'deleteblog' blog.id %}">
+              <input type="button" value="Delete">
+            </a>
+        </div>
+        <div>
+            <input type="submit" value="Update">
+        </div>
+      </li>
+    </form>
+    {% endfor %}
+      
+    </ul>
+</div>
+<div id="div-blog">
+  <form action="{% url 'blog' %}" method="post">
+    {% csrf_token %}
+    <textarea name="blogtext" id="blog"></textarea>
+    <input type="submit" value="Publish">
+  </form>
+</div>
+{% endblock %}
