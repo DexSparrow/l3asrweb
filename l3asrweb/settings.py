@@ -13,16 +13,17 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 from pathlib import Path
 from dotenv import load_dotenv
 import os
+import environ
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv()
 load_dotenv('.myname')
-
+env = environ.Env()
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get("L3ASRWEB_DJANGO_SECRET_KEY", 'django-insecure-4di^rjs%ks)(ie&pvd6ocy)nm-w9k=xjhl-)ctb3m@70-4-a3*')
+SECRET_KEY = env("L3ASRWEB_DJANGO_SECRET_KEY", default='django-insecure-4di^rjs%ks)(ie&pvd6ocy)nm-w9k=xjhl-)ctb3m@70-4-a3*')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
@@ -86,7 +87,10 @@ DATABASES = {
     },
 }
 
-DATABASES["default"] = os.environ.get("L3ASRWEB_DATABASE") or DATABASES["default"]
+if "DATABASE_URL" in env:
+    DATABASES['default'] = env.db('DATABASE_URL')
+    DATABASES["default"]["ATOMIC_REQUESTS"] = True
+
 # Password validation
 # https://docs.djangoproject.com/en/5.1/ref/settings/#auth-password-validators
 
