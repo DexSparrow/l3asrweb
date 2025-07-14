@@ -15,19 +15,18 @@ from dotenv import load_dotenv
 import os
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-
+load_dotenv()
 load_dotenv('.myname')
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-4di^rjs%ks)(ie&pvd6ocy)nm-w9k=xjhl-)ctb3m@70-4-a3*'
-
+SECRET_KEY = os.environ.get("L3ASRWEB_DJANGO_SECRET_KEY", 'django-insecure-4di^rjs%ks)(ie&pvd6ocy)nm-w9k=xjhl-)ctb3m@70-4-a3*')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['*',]
+ALLOWED_HOSTS = ['*', '0.0.0.0']
 
 
 # Application definition
@@ -77,22 +76,17 @@ WSGI_APPLICATION = 'l3asrweb.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
 DATABASES = {
-    'postgres': {
+    'default': {
         'ENGINE': 'django.db.backends.postgresql_psycopg2',
         'NAME': os.getenv('dbname'),
         'USER': os.getenv('dbuser'),
         'PASSWORD': os.getenv('dbpassword'),
-        'HOST': '127.0.0.1',
-        'PORT': '5432',
+        'HOST': os.getenv('dbhost'),
+        'PORT': os.getenv('dbport'),
     },
-    
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
 }
 
-
+DATABASES["default"] = os.environ.get("L3ASRWEB_DATABASE") or DATABASES["default"]
 # Password validation
 # https://docs.djangoproject.com/en/5.1/ref/settings/#auth-password-validators
 
