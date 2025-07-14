@@ -1,3 +1,4 @@
-python manage.py makemigrations
-python manage.py migrate
-python manage.py runserver
+web: gunicorn l3asrweb.wsgi:application
+
+release: django-admin migrate --noinput
+
