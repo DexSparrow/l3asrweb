@@ -77,19 +77,9 @@ WSGI_APPLICATION = 'l3asrweb.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql_psycopg2',
-        'NAME': os.getenv('dbname'),
-        'USER': os.getenv('dbuser'),
-        'PASSWORD': os.getenv('dbpassword'),
-        'HOST': os.getenv('dbhost'),
-        'PORT': os.getenv('dbport'),
-    },
+    'default': env.db('DATABASE_URL')
 }
 
-if "DATABASE_URL" in env:
-    DATABASES['default'] = env.db('DATABASE_URL')
-    DATABASES["default"]["ATOMIC_REQUESTS"] = True
 
 # Password validation
 # https://docs.djangoproject.com/en/5.1/ref/settings/#auth-password-validators
